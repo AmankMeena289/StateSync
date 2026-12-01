@@ -30,6 +30,29 @@ Build started 1 December 2026 for SNH'26.
 
 ## Architecture
 
+The whole working session is one state object. Every change goes through a single
+`applyChange(field, value)` function, which updates the state, raises the version and
+records an event.
+
+```js
+state = {
+  route: "designer",
+  workflowStep: 1,            // 1 Data source, 2 Arrange, 3 Publish
+  dataSource: null,
+  widgets: [],                // [{ id, type, title, note }]
+  selectedId: null,
+  drafts: {},                 // unsaved text being typed
+  computed: { totalWidgets: 0, estLoad: 0 },
+  role: "editor",             // editor | viewer
+  pendingAction: null,        // e.g. { type: "publish", checked: ["data"], checksDone: 1, total: 3 }
+  meta: { version: 0, deviceId: "", updatedAt: 0 }
+}
+
+event = { id, field, value, ts, deviceId, version }
+```
+
+Field paths and rules are described in [docs/state-schema.md](docs/state-schema.md).
+
 ## Setup
 
 ## Demo

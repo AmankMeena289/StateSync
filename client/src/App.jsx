@@ -1,3 +1,5 @@
+import DesignerPage from './pages/DesignerPage.jsx'
+
 export default function App() {
-  return <h1 className="p-8 text-2xl font-bold">StateSync</h1>
+  return <DesignerPage />
 }

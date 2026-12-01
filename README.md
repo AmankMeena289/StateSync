@@ -33,5 +33,3 @@ Build started 1 December 2026 for SNH'26.
 ## Setup
 
 ## Demo
-
-## Team

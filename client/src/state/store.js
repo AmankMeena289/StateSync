@@ -12,6 +12,15 @@ export const useStore = create((set, get) => ({
   state: createInitialState(getDeviceId()),
   events: [],
 
+  // Replaces everything with a saved session, or starts fresh if there is none.
+  openSession(session) {
+    set({
+      // Spreading over a fresh state fills in any key an older save does not have.
+      state: { ...createInitialState(getDeviceId()), ...session?.state },
+      events: session?.events ?? [],
+    })
+  },
+
   applyChange(field, value) {
     const { state, events } = get()
     const result = applyChange(state, field, value, {

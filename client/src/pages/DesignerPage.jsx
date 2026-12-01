@@ -11,13 +11,13 @@ const STEP_COMPONENTS = {
   3: PublishStep,
 }
 
-export default function DesignerPage() {
+export default function DesignerPage({ email, syncStatus, onLogout }) {
   const step = useStore((store) => store.state.workflowStep)
   const CurrentStep = STEP_COMPONENTS[step]
 
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
-      <Header />
+      <Header email={email} syncStatus={syncStatus} onLogout={onLogout} />
       <main className="mx-auto max-w-4xl space-y-4 p-4">
         <StepNav />
         <section className="rounded-lg bg-white p-6 shadow-sm">

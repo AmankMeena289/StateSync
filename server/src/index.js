@@ -1,6 +1,6 @@
 import 'dotenv/config'
-import express from 'express'
 import mongoose from 'mongoose'
+import { app } from './app.js'
 
 const { MONGO_URI, JWT_SECRET, PORT = 4000 } = process.env
 
@@ -9,10 +9,6 @@ if (!MONGO_URI || !JWT_SECRET) {
   console.error('Missing MONGO_URI or JWT_SECRET. Copy .env.example to .env and fill it in.')
   process.exit(1)
 }
-
-const app = express()
-
-app.get('/health', (req, res) => res.json({ ok: true }))
 
 await mongoose.connect(MONGO_URI)
 console.log('Connected to MongoDB')
